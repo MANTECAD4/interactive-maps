@@ -6,7 +6,7 @@ import { MoveClientDto } from "../dtos/requests.dtos";
 export class MarkersService {
   private readonly markersStore = new MarkersStore();
 
-  public getAll = (hostId: string): ClientMarker[] => {
+  public getAll = (hostId?: string): ClientMarker[] => {
     return this.markersStore.getAll(hostId);
   };
 

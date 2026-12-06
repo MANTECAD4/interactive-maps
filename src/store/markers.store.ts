@@ -3,7 +3,7 @@ import { ClientMarker, Coordinates } from "../dtos";
 export class MarkersStore {
   private markers: Map<string, ClientMarker> = new Map();
 
-  public getAll = (hostId: string): ClientMarker[] => {
+  public getAll = (hostId?: string): ClientMarker[] => {
     return Array.from(this.markers.values()).filter(
       (marker) => marker.id !== hostId,
     );

@@ -14,10 +14,6 @@ export const MoveClientSchema = ClientMarkerSchema.omit({
   id: true,
 });
 
-// export const WithIdSchema = z.object({
-//   id: z.uuid(),
-// });
-
 export const WebSocketRequestSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal(RequestMessage.GET_CLIENT_MARKERS),
@@ -40,9 +36,3 @@ export const WebSocketRequestSchema = z.discriminatedUnion("type", [
 export type WebSocketRequestMessage = z.infer<typeof WebSocketRequestSchema>;
 
 export type MoveClientDto = z.infer<typeof MoveClientSchema>;
-// export type DeleteClientDto = z.infer<typeof WithIdSchema>;
-// export type WithIdDto = z.infer<typeof WithIdSchema>;
-// export type GetClientsRequest = Extract<
-//   WebSocketRequestMessage,
-//   { type: RequestMessage.GET_CLIENT_MARKERS }
-// >;

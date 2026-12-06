@@ -28,7 +28,7 @@ export class MarkersController {
       switch (checkedRequest.type) {
         case RequestMessage.GET_CLIENT_MARKERS: {
           if (!user) return this.handleError("User not registered");
-          const result = this.markersService.getAll(user.id);
+          const result = this.markersService.getAll();
           const sendMarkersMessage: WebSocketResponseMessage = {
             type: ResponseMessage.CLIENT_MARKERS_LIST,
             payload: { clientMarkers: result },
@@ -41,7 +41,7 @@ export class MarkersController {
           const newClientMarker = this.markersService.add(
             checkedRequest.payload,
           );
-          const markersList = this.markersService.getAll(newClientMarker.id);
+          const markersList = this.markersService.getAll();
 
           const markersListMessage: WebSocketResponseMessage = {
             type: ResponseMessage.CLIENT_MARKERS_LIST,
